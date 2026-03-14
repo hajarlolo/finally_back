@@ -1,0 +1,22 @@
+[ {
+  "subscriptionId" : 17,
+  "clientName" : "douae",
+  "clientEmail" : "douaecharifelmaslohi@gmail.com",
+  "planName" : "test api",
+  "endDate" : "2026-02-23",
+  "daysRemaining" : 5
+}, {
+  "subscriptionId" : 18,
+  "clientName" : "douae",
+  "clientEmail" : "douaecharifelmaslohi@gmail.com",
+  "planName" : "test api",
+  "endDate" : "2026-02-23",
+  "daysRemaining" : 5
+}, {
+  "subscriptionId" : 19,
+  "clientName" : "douae",
+  "clientEmail" : "douaecharifelmaslohi@gmail.com",
+  "planName" : "test api",
+  "endDate" : "2026-02-23",
+  "daysRemaining" : 5
+} ]
