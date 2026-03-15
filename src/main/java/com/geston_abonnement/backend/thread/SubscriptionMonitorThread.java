@@ -23,7 +23,11 @@ public class SubscriptionMonitorThread implements Runnable {
     private final SubscriptionService subscriptionService;
     private final EmailService emailService;
     
-   private static final long SLEEP_INTERVAL_MS = 10000; // 5 minutes
+    @org.springframework.beans.factory.annotation.Value("${monitor.schedule.time1:09:00}")
+    private String scheduleTime1;
+
+    @org.springframework.beans.factory.annotation.Value("${monitor.schedule.time2:15:00}")
+    private String scheduleTime2;
     
     @Override
     public void run() {
@@ -32,20 +36,22 @@ public class SubscriptionMonitorThread implements Runnable {
         while (true) {
             try {
                 LocalDateTime now = LocalDateTime.now();
-                
+                java.time.LocalTime time1 = java.time.LocalTime.parse(scheduleTime1);
+                java.time.LocalTime time2 = java.time.LocalTime.parse(scheduleTime2);
+
                 // Possible run times today
-                LocalDateTime run9AM = now.withHour(9).withMinute(0).withSecond(0).withNano(0);
-                LocalDateTime run3PM = now.withHour(13).withMinute(51).withSecond(0).withNano(0);
+                LocalDateTime run1 = now.with(time1).withSecond(0).withNano(0);
+                LocalDateTime run2 = now.with(time2).withSecond(0).withNano(0);
                 
                 LocalDateTime nextRun;
                 
-                if (now.isBefore(run9AM)) {
-                    nextRun = run9AM;
-                } else if (now.isBefore(run3PM)) {
-                    nextRun = run3PM;
+                if (now.isBefore(run1)) {
+                    nextRun = run1;
+                } else if (now.isBefore(run2)) {
+                    nextRun = run2;
                 } else {
-                    // Next run is 9 AM tomorrow
-                    nextRun = run9AM.plusDays(1);
+                    // Next run is time1 tomorrow
+                    nextRun = run1.plusDays(1);
                 }
                 
                 long delay = java.time.Duration.between(now, nextRun).toMillis();

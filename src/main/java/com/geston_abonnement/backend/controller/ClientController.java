@@ -65,7 +65,7 @@ public class ClientController {
                 .body(data);
     }
 
-/*     @GetMapping("/export")
+    @GetMapping("/export")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:read')")
     public ResponseEntity<byte[]> exportClients(@RequestParam(defaultValue = "excel") String format) {
         String normalizedFormat = format == null ? "" : format.trim().replace("\"", "").toLowerCase(Locale.ROOT);
@@ -85,15 +85,7 @@ public class ClientController {
         } else {
             throw new IllegalArgumentException("Format non supporté: " + format + ". Utilisez PDF ou EXCEL.");
         }
-    } */
+    } 
 
-    @GetMapping("/export/excel")
-    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:read')")
-    public ResponseEntity<byte[]> exportClientsExcel() {
-        byte[] data = clientService.exportClientsToExcel();
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=clients.xlsx")
-                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
-                .body(data);
-    }
+
 }
