@@ -11,10 +11,10 @@ import java.util.Optional;
 import java.time.LocalDate;
 @Repository
 public interface SubscriptionRepository extends JpaRepository<Subscription, Long> {
-    List<Subscription> findByClientOrderByCreatedAtDesc(Client client);
-    Optional<Subscription> findByClientAndStatus(Client client, SubscriptionStatus status);
-    Optional<Subscription> findFirstByClientAndStatusOrderByEndDateDesc(Client client, SubscriptionStatus status);
-    boolean existsByOffers_Plan_Id(Long planId);
-    List<Subscription> findAllByStatusInAndEndDateBefore(java.util.Collection<SubscriptionStatus> statuses, java.time.LocalDate date);
-    long countByStatus(SubscriptionStatus status);
+    List<Subscription> findByClientOrderByCreatedAtDesc(@org.springframework.data.repository.query.Param("client") Client client);
+    Optional<Subscription> findByClientAndStatus(@org.springframework.data.repository.query.Param("client") Client client, @org.springframework.data.repository.query.Param("status") SubscriptionStatus status);
+    Optional<Subscription> findFirstByClientAndStatusOrderByEndDateDesc(@org.springframework.data.repository.query.Param("client") Client client, @org.springframework.data.repository.query.Param("status") SubscriptionStatus status);
+    boolean existsByOffers_Plan_Id(@org.springframework.data.repository.query.Param("planId") Long planId);
+    List<Subscription> findAllByStatusInAndEndDateBefore(@org.springframework.data.repository.query.Param("statuses") java.util.Collection<SubscriptionStatus> statuses, @org.springframework.data.repository.query.Param("date") java.time.LocalDate date);
+    long countByStatus(@org.springframework.data.repository.query.Param("status") SubscriptionStatus status);
 }

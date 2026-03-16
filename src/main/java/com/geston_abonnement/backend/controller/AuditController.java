@@ -28,9 +28,9 @@ public class AuditController {
     @GetMapping
     @Operation(summary = "Obtenir tous les logs d'audit (Admin)")
     public ResponseEntity<List<AuditLogDTO>> getAll(
-            @RequestParam(required = false) String entity,
-            @RequestParam(required = false) String action,
-            @RequestParam(required = false) String search,
+            @RequestParam(value = "entity", required = false) String entity,
+            @RequestParam(value = "action", required = false) String action,
+            @RequestParam(value = "search", required = false) String search,
             @RequestParam(name = "from", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(name = "fromDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
             @RequestParam(name = "to", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
@@ -44,17 +44,17 @@ public class AuditController {
     @GetMapping("/{type}/{id}")
     @Operation(summary = "Obtenir les logs d'une entité spécifique")
     public ResponseEntity<List<AuditLogDTO>> getByEntity(
-            @PathVariable String type,
-            @PathVariable Long id) {
+            @PathVariable("type") String type,
+            @PathVariable("id") Long id) {
         return ResponseEntity.ok(auditService.getLogsByEntity(type, id));
     }
 
     @GetMapping("/export/pdf")
     @Operation(summary = "Exporter le journal d'audit en PDF")
     public ResponseEntity<byte[]> exportPdf(
-            @RequestParam(required = false) String entity,
-            @RequestParam(required = false) String action,
-            @RequestParam(required = false) String search,
+            @RequestParam(value = "entity", required = false) String entity,
+            @RequestParam(value = "action", required = false) String action,
+            @RequestParam(value = "search", required = false) String search,
             @RequestParam(name = "from", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(name = "fromDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
             @RequestParam(name = "to", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
@@ -70,9 +70,9 @@ public class AuditController {
     @GetMapping("/export/excel")
     @Operation(summary = "Exporter le journal d'audit en Excel")
     public ResponseEntity<byte[]> exportExcel(
-            @RequestParam(required = false) String entity,
-            @RequestParam(required = false) String action,
-            @RequestParam(required = false) String search,
+            @RequestParam(value = "entity", required = false) String entity,
+            @RequestParam(value = "action", required = false) String action,
+            @RequestParam(value = "search", required = false) String search,
             @RequestParam(name = "from", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(name = "fromDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
             @RequestParam(name = "to", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,

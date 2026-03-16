@@ -11,7 +11,7 @@ import java.util.List;
 public interface SubscriptionOfferRepository extends JpaRepository<SubscriptionOffer, Long> {
     
     // Find offers expiring within the next 'days' and not yet notified
-    List<SubscriptionOffer> findAllByBenefitEndDateLessThanEqualAndNotificationSentFalse(LocalDate date);
+    List<SubscriptionOffer> findAllByBenefitEndDateLessThanEqualAndNotificationSentFalse(@org.springframework.data.repository.query.Param("date") LocalDate date);
 
     @org.springframework.data.jpa.repository.Query("SELECT COUNT(so) > 0 FROM SubscriptionOffer so WHERE so.plan.id = :planId AND so.benefitEndDate >= :date AND so.subscription.status = com.geston_abonnement.backend.model.enums.SubscriptionStatus.ACTIVE")
     boolean isPlanInUse(@org.springframework.data.repository.query.Param("planId") Long planId, @org.springframework.data.repository.query.Param("date") java.time.LocalDate date);

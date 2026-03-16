@@ -63,18 +63,23 @@ public class SubscriptionServiceImpl implements SubscriptionService {
             com.geston_abonnement.backend.model.entity.Technology tech = offer.getPlan().getTechnology();
             if (tech != null) {
                 SubscriptionNotificationDTO dto = mapToNotificationDTO(offer, tech);
-                String targetUrl = tech.getApiUrl() != null ? tech.getApiUrl() : defaultNotificationUrl;
+                String targetUrl = (tech.getApiUrl() != null && !tech.getApiUrl().trim().isEmpty()) 
+                                    ? tech.getApiUrl() : defaultNotificationUrl;
                 
                 try {
                     sendToExternalApi(dto, targetUrl);
                     log.info("📡 Notification sent to tech [{}] at {} for offer {}", tech.getNom(), targetUrl, offer.getId());
+                    
+                    // NEW: Only mark as sent if we actually sent it to a valid target
+                    offer.setNotificationSent(true);
+                    offerRepository.save(offer);
                 } catch (Exception e) {
                     log.error("❌ Failed to send notification to tech [{}]: {}", tech.getNom(), e.getMessage());
                 }
+            } else {
+                log.warn("⚠️ Offer {} has no technology associated, skipping notification.", offer.getId());
+                // We DON'T set notificationSent to true here so it can be picked up if a tech is added later
             }
-
-            offer.setNotificationSent(true);
-            offerRepository.save(offer);
         }
     }
 
@@ -563,7 +568,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     }
     private LocalDate calculateBenefitEndDate(LocalDate start, int duration, com.geston_abonnement.backend.model.enums.SubscriptionType type) {
         if (type == com.geston_abonnement.backend.model.enums.SubscriptionType.Test) {
-            return start.plusDays(duration);
+            return start.plusMonths(duration);
         } else {
             return start.plusYears(duration);
         }

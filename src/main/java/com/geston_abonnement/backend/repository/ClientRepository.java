@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface ClientRepository extends JpaRepository<Client, Long> {
-    Optional<Client> findByEmail(String email);
-    boolean existsByEmail(String email);
+    Optional<Client> findByEmail(@org.springframework.data.repository.query.Param("email") String email);
+    boolean existsByEmail(@org.springframework.data.repository.query.Param("email") String email);
     List<Client> findByStatutTrue();
 }

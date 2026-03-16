@@ -52,7 +52,7 @@ public class UserController {
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('user:edit')")
     @Operation(summary = "Modifier un utilisateur par ID (Admin)")
     public ResponseEntity<UserProfileDTO> modifier(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody UserProfileDTO profileDTO) {
         return ResponseEntity.ok(userService.update(id, profileDTO));
     }
@@ -60,7 +60,7 @@ public class UserController {
     @DeleteMapping("/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('user:delete')")
     @Operation(summary = "Supprimer un utilisateur (Admin)")
-    public ResponseEntity<Void> supprimer(@PathVariable Long id) {
+    public ResponseEntity<Void> supprimer(@PathVariable("id") Long id) {
         userService.delete(id);
         return ResponseEntity.noContent().build();
     }
@@ -82,7 +82,7 @@ public class UserController {
     @GetMapping("/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('user:read')")
     @Operation(summary = "Obtenir les détails d'un utilisateur par ID (Admin)")
-    public ResponseEntity<UserProfileDTO> getUserById(@PathVariable Long id) {
+    public ResponseEntity<UserProfileDTO> getUserById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 }

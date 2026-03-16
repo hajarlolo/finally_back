@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface SubscriptionPlanRepository extends JpaRepository<SubscriptionPlan, Long> {
     List<SubscriptionPlan> findByActiveTrue();
-    boolean existsByTechnology_Id(Long techId);
+    boolean existsByTechnology_Id(@org.springframework.data.repository.query.Param("techId") Long techId);
     long countByActiveTrue();
 }
 

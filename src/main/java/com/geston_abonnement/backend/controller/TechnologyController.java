@@ -29,7 +29,7 @@ public class TechnologyController {
     @GetMapping("/{id}")
     @Operation(summary = "Obtenir une technologie par ID")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('technology:read')")
-    public ResponseEntity<TechnologyDTO> getById(@PathVariable Long id) {
+    public ResponseEntity<TechnologyDTO> getById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(technologyService.getById(id));
     }
 
@@ -43,21 +43,21 @@ public class TechnologyController {
     @PutMapping("/{id}")
     @Operation(summary = "Mettre à jour une technologie")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('technology:edit')")
-    public ResponseEntity<TechnologyDTO> update(@PathVariable Long id, @RequestBody TechnologyDTO dto) {
+    public ResponseEntity<TechnologyDTO> update(@PathVariable("id") Long id, @RequestBody TechnologyDTO dto) {
         return ResponseEntity.ok(technologyService.update(id, dto));
     }
 
     @PatchMapping("/{id}/status")
     @Operation(summary = "Basculer la disponibilité d'une technologie")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('technology:edit')")
-    public ResponseEntity<TechnologyDTO> toggleStatus(@PathVariable Long id, @RequestParam boolean disponible) {
+    public ResponseEntity<TechnologyDTO> toggleStatus(@PathVariable("id") Long id, @RequestParam("disponible") boolean disponible) {
         return ResponseEntity.ok(technologyService.updateStatus(id, disponible));
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer une technologie")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('technology:delete')")
-    public ResponseEntity<java.util.Map<String, String>> delete(@PathVariable Long id) {
+    public ResponseEntity<java.util.Map<String, String>> delete(@PathVariable("id") Long id) {
         String status = technologyService.delete(id);
         return ResponseEntity.ok(java.util.Map.of("status", status));
     }

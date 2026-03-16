@@ -66,7 +66,7 @@ public class TechnologyNotificationService {
                             .name(plan.getName())
                             .type(plan.getType().toString())
                             .price(plan.getPrice())
-                            .durationDays(plan.getDuration())
+                            .duration(plan.getDuration())
                             .nbUser(plan.getNbuser())
                             .build())
                     .technology(TechnologyNotificationDTO.TechnologyInfo.builder()

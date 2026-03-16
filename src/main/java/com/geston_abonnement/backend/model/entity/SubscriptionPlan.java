@@ -38,7 +38,7 @@ public class SubscriptionPlan {
     private BigDecimal price;
 
     @Column(nullable = false)
-    private Integer duration; // en jours
+    private Integer duration; // mois (si Test) ou années (si Fonctionnel)
 
     @Column(nullable = false)
     private Boolean active = true;

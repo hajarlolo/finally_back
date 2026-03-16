@@ -32,7 +32,7 @@ public class SubscriptionController {
     @GetMapping("/plans/{id}")
     @Operation(summary = "Obtenir les détails d'un plan d'abonnement")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('offer:read')")
-    public ResponseEntity<SubscriptionPlanDTO> getPlanById(@PathVariable Long id) {
+    public ResponseEntity<SubscriptionPlanDTO> getPlanById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(subscriptionService.getPlanById(id));
     }
 
@@ -74,7 +74,7 @@ public class SubscriptionController {
     @org.springframework.security.access.prepost.PreAuthorize("isAuthenticated()")
     public ResponseEntity<SubscriptionDTO> renewSubscription(
             Authentication authentication,
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
         String email = authentication.getName();
         return ResponseEntity.ok(subscriptionService.renewSubscription(email, id));
     }
@@ -84,7 +84,7 @@ public class SubscriptionController {
     @org.springframework.security.access.prepost.PreAuthorize("isAuthenticated()")
     public ResponseEntity<SubscriptionDTO> cancelSubscription(
             Authentication authentication,
-            @PathVariable Long id) {
+            @PathVariable("id") Long id) {
         String email = authentication.getName();
         return ResponseEntity.ok(subscriptionService.cancelSubscription(email, id));
     }
@@ -100,7 +100,7 @@ public class SubscriptionController {
     @GetMapping("/{id}")
     @Operation(summary = "Obtenir un abonnement par ID")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('subscription:read')")
-    public ResponseEntity<SubscriptionDTO> getSubscriptionById(@PathVariable Long id) {
+    public ResponseEntity<SubscriptionDTO> getSubscriptionById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(subscriptionService.getSubscriptionById(id));
     }
 
@@ -108,7 +108,7 @@ public class SubscriptionController {
     @Operation(summary = "Modifier un abonnement")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('subscription:edit')")
     public ResponseEntity<SubscriptionDTO> updateSubscription(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody SubscriptionDTO subscriptionDTO) {
         return ResponseEntity.ok(subscriptionService.updateSubscription(id, subscriptionDTO));
     }
@@ -116,7 +116,7 @@ public class SubscriptionController {
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer un abonnement")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('subscription:delete')")
-    public ResponseEntity<Void> deleteSubscription(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteSubscription(@PathVariable("id") Long id) {
         subscriptionService.deleteSubscription(id);
         return ResponseEntity.noContent().build();
     }
@@ -133,7 +133,7 @@ public class SubscriptionController {
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('offer:edit')")
     @Operation(summary = "Modifier un plan d'abonnement (Admin)")
     public ResponseEntity<SubscriptionPlanDTO> updatePlan(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody SubscriptionPlanDTO planDTO) {
         return ResponseEntity.ok(subscriptionService.updatePlan(id, planDTO));
     }
@@ -141,14 +141,14 @@ public class SubscriptionController {
     @PatchMapping("/plans/{id}/status")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('offer:edit')")
     @Operation(summary = "Basculer le statut d'un plan d'abonnement")
-    public ResponseEntity<SubscriptionPlanDTO> togglePlanStatus(@PathVariable Long id, @RequestParam boolean active) {
+    public ResponseEntity<SubscriptionPlanDTO> togglePlanStatus(@PathVariable("id") Long id, @RequestParam("active") boolean active) {
         return ResponseEntity.ok(subscriptionService.updatePlanStatus(id, active));
     }
 
     @DeleteMapping("/plans/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('offer:delete')")
     @Operation(summary = "Supprimer un plan d'abonnement (Admin)")
-    public ResponseEntity<Map<String, String>> deletePlan(@PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> deletePlan(@PathVariable("id") Long id) {
         String status = subscriptionService.deletePlan(id);
         return ResponseEntity.ok(Map.of("status", status));
     }

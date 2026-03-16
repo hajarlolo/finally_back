@@ -47,14 +47,14 @@ public class RoleController {
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Modifier un rôle (Admin)")
-    public ResponseEntity<Role> updateRole(@PathVariable Long id, @RequestBody RoleRequest request) {
+    public ResponseEntity<Role> updateRole(@PathVariable("id") Long id, @RequestBody RoleRequest request) {
         return ResponseEntity.ok(roleService.updateRole(id, request.getName(), request.getPermissions()));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Supprimer un rôle (Admin)")
-    public ResponseEntity<Void> deleteRole(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteRole(@PathVariable("id") Long id) {
         roleService.deleteRole(id);
         return ResponseEntity.noContent().build();
     }

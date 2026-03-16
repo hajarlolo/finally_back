@@ -32,7 +32,7 @@ public class ClientController {
 
     @GetMapping("/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:read')")
-    public ResponseEntity<ClientDTO> getClientById(@PathVariable Long id) {
+    public ResponseEntity<ClientDTO> getClientById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(clientService.getClientById(id));
     }
 
@@ -44,13 +44,13 @@ public class ClientController {
 
     @PutMapping("/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:edit')")
-    public ResponseEntity<ClientDTO> updateClient(@PathVariable Long id, @Valid @RequestBody ClientDTO clientDTO) {
+    public ResponseEntity<ClientDTO> updateClient(@PathVariable("id") Long id, @Valid @RequestBody ClientDTO clientDTO) {
         return ResponseEntity.ok(clientService.updateClient(id, clientDTO));
     }
 
     @DeleteMapping("/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:delete')")
-    public ResponseEntity<Void> deleteClient(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteClient(@PathVariable("id") Long id) {
         clientService.deleteClient(id);
         return ResponseEntity.noContent().build();
     }
@@ -67,7 +67,7 @@ public class ClientController {
 
     @GetMapping("/export")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:read')")
-    public ResponseEntity<byte[]> exportClients(@RequestParam(defaultValue = "excel") String format) {
+    public ResponseEntity<byte[]> exportClients(@RequestParam(value = "format", defaultValue = "excel") String format) {
         String normalizedFormat = format == null ? "" : format.trim().replace("\"", "").toLowerCase(Locale.ROOT);
 
         if ("pdf".equals(normalizedFormat)) {

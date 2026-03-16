@@ -8,6 +8,6 @@ import java.util.List;
 
 @Repository
 public interface AuditLogRepository extends JpaRepository<AuditLog, Long>, JpaSpecificationExecutor<AuditLog> {
-    List<AuditLog> findByEntityTypeAndEntityIdOrderByChangeDateDesc(String entityType, Long entityId);
-    List<AuditLog> findByChangedByOrderByChangeDateDesc(String changedBy);
+    List<AuditLog> findByEntityTypeAndEntityIdOrderByChangeDateDesc(@org.springframework.data.repository.query.Param("entityType") String entityType, @org.springframework.data.repository.query.Param("entityId") Long entityId);
+    List<AuditLog> findByChangedByOrderByChangeDateDesc(@org.springframework.data.repository.query.Param("changedBy") String changedBy);
 }

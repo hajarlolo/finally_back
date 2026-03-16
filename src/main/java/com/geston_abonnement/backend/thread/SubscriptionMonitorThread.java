@@ -31,8 +31,19 @@ public class SubscriptionMonitorThread implements Runnable {
     
     @Override
     public void run() {
-        log.info("Subscription Monitor Thread started (Twice daily: 9:00 AM and 3:00 PM)");
+        log.info("Subscription Monitor Thread started (Scheduled for: {} and {})", scheduleTime1, scheduleTime2);
         
+        // --- FIRST RUN ON STARTUP ---
+        try {
+            log.info("Initial run: Executing monitoring tasks on startup...");
+            subscriptionService.checkExpiringOffers();
+            subscriptionService.exportExpiringSubscriptionsToJson(5);
+            log.info("Initial run completed successfully.");
+        } catch (Exception e) {
+            log.error("Error during initial run: {}", e.getMessage());
+        }
+        // ----------------------------
+
         while (true) {
             try {
                 LocalDateTime now = LocalDateTime.now();
@@ -55,7 +66,7 @@ public class SubscriptionMonitorThread implements Runnable {
                 }
                 
                 long delay = java.time.Duration.between(now, nextRun).toMillis();
-                log.info("Thread sleeping for {} ms until next run at {}", delay, nextRun);
+                log.info("Thread sleeping for {} ms until next scheduled run at {}", delay, nextRun);
                 
                 Thread.sleep(delay);
                 

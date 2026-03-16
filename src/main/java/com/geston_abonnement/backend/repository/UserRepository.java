@@ -8,9 +8,9 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-    Optional<User> findByEmail(String email);
-    Boolean existsByEmail(String email);
-    long countByRole(com.geston_abonnement.backend.model.entity.Role role);
+    Optional<User> findByEmail(@org.springframework.data.repository.query.Param("email") String email);
+    Boolean existsByEmail(@org.springframework.data.repository.query.Param("email") String email);
+    long countByRole(@org.springframework.data.repository.query.Param("role") com.geston_abonnement.backend.model.entity.Role role);
 }
 
 

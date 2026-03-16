@@ -47,7 +47,7 @@ public class TechnologyNotificationDTO {
         private String name;
         private String type;
         private BigDecimal price;
-        private Integer durationDays;
+        private Integer duration;
         private Integer nbUser;
     }
     
