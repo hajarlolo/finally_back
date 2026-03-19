@@ -2,25 +2,24 @@ package com.geston_abonnement.backend.service;
 
 import com.geston_abonnement.backend.model.dto.TechnologyDTO;
 import com.geston_abonnement.backend.model.entity.Technology;
-import com.geston_abonnement.backend.repository.TechnologyRepository;
 import com.geston_abonnement.backend.repository.SubscriptionPlanRepository;
+import com.geston_abonnement.backend.repository.TechnologyRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import com.geston_abonnement.backend.repository.SubscriptionOfferRepository;
-import java.time.LocalDate;
-
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class TechnologyServiceImpl implements TechnologyService {
+
     private final TechnologyRepository repository;
     private final SubscriptionPlanRepository subscriptionPlanRepository;
-    private final SubscriptionOfferRepository offerRepository;
     private final AuditService auditService;
 
     @Override
@@ -42,9 +41,7 @@ public class TechnologyServiceImpl implements TechnologyService {
         Technology tech = new Technology();
         updateEntity(tech, dto);
         tech = repository.save(tech);
-        
         auditService.logInsert("service", tech.getId(), tech.getNom(), tech, "Création d'un nouveau service");
-        
         return TechnologyDTO.from(tech);
     }
 
@@ -52,15 +49,14 @@ public class TechnologyServiceImpl implements TechnologyService {
     public TechnologyDTO update(Long id, TechnologyDTO dto) {
         Technology tech = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Technology not found"));
-        
+
         Technology oldState = new Technology();
         copyTechState(tech, oldState);
 
         updateEntity(tech, dto);
         tech = repository.save(tech);
-        
+
         auditService.logUpdate("service", tech.getId(), tech.getNom(), oldState, tech, "Mise à jour du service");
-        
         return TechnologyDTO.from(tech);
     }
 
@@ -73,35 +69,54 @@ public class TechnologyServiceImpl implements TechnologyService {
         copyTechState(tech, oldState);
 
         tech.setDisponible(disponible);
+
         tech = repository.save(tech);
 
-        auditService.logUpdate("service", id, tech.getNom(), oldState, tech, 
-                "Changement manuel de disponibilité (Toggle)");
+        // 🔥 Better log depending on action
+        if (!disponible) {
+            auditService.logUpdate(
+                    "service",
+                    id,
+                    tech.getNom(),
+                    oldState,
+                    tech,
+                    "Archivage du service (disponible → false)");
+        } else {
+            auditService.logUpdate(
+                    "service",
+                    id,
+                    tech.getNom(),
+                    oldState,
+                    tech,
+                    "Réactivation du service (false → disponible)");
+        }
 
         return TechnologyDTO.from(tech);
     }
 
     @Override
     public String delete(Long id) {
-        Technology tech = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Technologie non trouvée"));
-        
-        // Check if technology is in use by any active subscription (via its plans)
-        boolean inUse = offerRepository.isTechnologyInUse(id, LocalDate.now());
+        Technology tech = repository.findById(id).orElse(null);
 
-        if (inUse) {
-            // Force archive instead of delete
-            Technology oldState = new Technology();
-            copyTechState(tech, oldState);
-            tech.setDisponible(false);
-            repository.save(tech);
-            auditService.logUpdate("service", id, tech.getNom(), oldState, tech, "Archivage du service car lié à des abonnements actifs");
-            return "ARCHIVED_LINKED";
-        } else {
-            auditService.logDelete("service", id, tech.getNom(), tech, "Suppression physique du service (non utilisé)");
-            repository.delete(tech);
-            return "DELETED";
+        if (tech == null) {
+            return "NOT_FOUND";
         }
+
+        boolean hasOffers = subscriptionPlanRepository.existsByTechnology_Id(id);
+
+        if (hasOffers) {
+            return "HAS_OFFERS_CANNOT_DELETE_USE_ARCHIVE";
+        }
+
+        auditService.logDelete(
+                "service",
+                id,
+                tech.getNom(),
+                tech,
+                "Suppression du service (aucune offre liée)");
+
+        repository.delete(tech);
+        return "DELETED";
     }
 
     private void copyTechState(Technology source, Technology target) {

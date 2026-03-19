@@ -102,7 +102,6 @@ public class DataInitializer implements CommandLineRunner {
              System.out.println("ℹ️ User Role Migration skipped or failed: " + e.getMessage());
         }
 
-        // Créer un utilisateur de test s'il n'existe pas
         if (!userRepository.existsByEmail("admin@test.com")) {
             User admin = new User();
             admin.setEmail("admin@test.com");
@@ -119,59 +118,7 @@ public class DataInitializer implements CommandLineRunner {
             System.out.println("✅ Utilisateur admin créé: admin@test.com / admin123");
         }
         
-        // ... (Keep Technology and Plan initialization)
-        if (technologyRepository.count() == 0) {
-            com.geston_abonnement.backend.model.entity.Technology javaTech = new com.geston_abonnement.backend.model.entity.Technology();
-            javaTech.setNom("Java Spring Boot");
-            javaTech.setCategorie("Backend");
-            javaTech.setDescription("Framework Java pour applications d'entreprise");
-            javaTech.setDisponible(true);
-            javaTech.setCreatedAt(LocalDateTime.now());
-            javaTech = technologyRepository.save(javaTech);
-
-            com.geston_abonnement.backend.model.entity.Technology angularTech = new com.geston_abonnement.backend.model.entity.Technology();
-            angularTech.setNom("Angular");
-            angularTech.setCategorie("Frontend");
-            angularTech.setDescription("Framework TypeScript pour le web");
-            angularTech.setDisponible(true);
-            angularTech.setCreatedAt(LocalDateTime.now());
-            angularTech = technologyRepository.save(angularTech);
-
-            System.out.println("✅ Technologies initiales créées");
-
-            // Créer des plans pour ces technologies
-            if (planRepository.count() == 0) {
-                com.geston_abonnement.backend.model.entity.SubscriptionPlan basicPlan = new com.geston_abonnement.backend.model.entity.SubscriptionPlan();
-                basicPlan.setName("Plan Basique");
-                basicPlan.setDescription("Accès limité aux ressources");
-                basicPlan.setPrice(new java.math.BigDecimal("29.99"));
-                basicPlan.setDuration(30);
-                basicPlan.setType(com.geston_abonnement.backend.model.enums.SubscriptionType.Test);
-                basicPlan.setNbuser(5);
-                basicPlan.setActive(true);
-                basicPlan.setTechnology(javaTech);
-                basicPlan.setCreatedAt(LocalDateTime.now());
-                basicPlan.setCommercialStartDate(java.time.LocalDate.now());
-                basicPlan.setCommercialEndDate(java.time.LocalDate.now().plusYears(1));
-                planRepository.save(basicPlan);
-
-                com.geston_abonnement.backend.model.entity.SubscriptionPlan premiumPlan = new com.geston_abonnement.backend.model.entity.SubscriptionPlan();
-                premiumPlan.setName("Plan Premium");
-                premiumPlan.setDescription("Accès complet et support prioritaire");
-                premiumPlan.setPrice(new java.math.BigDecimal("99.99"));
-                premiumPlan.setDuration(1);
-                premiumPlan.setType(com.geston_abonnement.backend.model.enums.SubscriptionType.Fonctionnel);
-                premiumPlan.setNbuser(50);
-                premiumPlan.setActive(true);
-                premiumPlan.setTechnology(javaTech);
-                premiumPlan.setCreatedAt(LocalDateTime.now());
-                premiumPlan.setCommercialStartDate(java.time.LocalDate.now());
-                premiumPlan.setCommercialEndDate(java.time.LocalDate.now().plusYears(1));
-                planRepository.save(premiumPlan);
-
-                System.out.println("✅ Plans d'abonnement initiaux créés");
-            }
-        }
+    
     }
     
     @org.springframework.transaction.annotation.Transactional

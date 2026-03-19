@@ -259,6 +259,7 @@ public class AuditService {
         out.put("benefitStartDate", offer.getBenefitStartDate());
         out.put("benefitEndDate", offer.getBenefitEndDate());
         out.put("planDurationAtPurchase", offer.getPlanDurationAtPurchase());
+        out.put("nbUserAtPurchase", offer.getNbUserAtPurchase());
         out.put("priceAtPurchase", offer.getPriceAtPurchase());
         out.put("notificationSent", offer.getNotificationSent());
 

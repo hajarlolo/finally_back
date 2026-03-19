@@ -56,7 +56,7 @@ public class TechnologyController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Supprimer une technologie")
-    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('technology:delete')")
+    // @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('technology:delete')")
     public ResponseEntity<java.util.Map<String, String>> delete(@PathVariable("id") Long id) {
         String status = technologyService.delete(id);
         return ResponseEntity.ok(java.util.Map.of("status", status));

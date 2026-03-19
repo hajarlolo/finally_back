@@ -47,6 +47,9 @@ public class SubscriptionOffer {
     @Column(name = "plan_duration_at_purchase", nullable = false)
     private Integer planDurationAtPurchase;
 
+    @Column(name = "nb_user_at_purchase")
+    private Integer nbUserAtPurchase;
+
     @Column(name = "price_at_purchase", nullable = false, precision = 10, scale = 2)
     private BigDecimal priceAtPurchase;
 

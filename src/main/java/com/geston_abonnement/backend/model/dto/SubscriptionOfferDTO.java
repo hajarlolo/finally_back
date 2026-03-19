@@ -16,6 +16,7 @@ public class SubscriptionOfferDTO {
     private LocalDate benefitStartDate;
     private LocalDate benefitEndDate;
     private Integer planDurationAtPurchase;
+    private Integer nbUserAtPurchase;
     private java.math.BigDecimal priceAtPurchase;
 
     public static SubscriptionOfferDTO from(SubscriptionOffer offer) {
@@ -26,6 +27,7 @@ public class SubscriptionOfferDTO {
                 offer.getBenefitStartDate(),
                 offer.getBenefitEndDate(),
                 offer.getPlanDurationAtPurchase(),
+                offer.getNbUserAtPurchase(),
                 offer.getPriceAtPurchase()
         );
     }

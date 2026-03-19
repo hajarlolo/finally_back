@@ -169,6 +169,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
             offer.setPlan(plan);
             offer.setPriceAtPurchase(plan.getPrice());
             offer.setPlanDurationAtPurchase(plan.getDuration());
+            offer.setNbUserAtPurchase(plan.getNbuser());
             
             offer.setBenefitStartDate(now);
             LocalDate benefitEnd = calculateBenefitEndDate(now, plan.getDuration(), plan.getType());
@@ -353,6 +354,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
                 offer.setPlan(plan);
                 offer.setPriceAtPurchase(plan.getPrice());
                 offer.setPlanDurationAtPurchase(plan.getDuration());
+                offer.setNbUserAtPurchase(plan.getNbuser());
                 
                 offer.setBenefitStartDate(subscription.getStartDate());
                 LocalDate benefitEnd = calculateBenefitEndDate(subscription.getStartDate(), plan.getDuration(), plan.getType());
@@ -436,19 +438,20 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     public String deletePlan(Long id) {
         SubscriptionPlan plan = planRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Offre non trouvée"));
-        
-        // Use repo check for active subs
-        boolean inUse = offerRepository.isPlanInUse(id, LocalDate.now());
+        LocalDate today = LocalDate.now();
+        boolean inUse = offerRepository.isPlanInUse(id, today);
         
         if (inUse) {
-            // Force archive instead of delete
             SubscriptionPlan oldState = new SubscriptionPlan();
             copyPlanState(plan, oldState);
             plan.setActive(false);
             planRepository.save(plan);
-            auditService.logUpdate("offre", id, plan.getName(), oldState, plan, "Archivage de l'offre car liée à des abonnements actifs");
+            auditService.logUpdate("offre", id, plan.getName(), oldState, plan, "Archivage de l'offre car liée à des abonnements");
             return "ARCHIVED_LINKED";
         } else {
+            // Delete all associated SubscriptionOffer records first
+            offerRepository.deleteOffersByPlanIds(List.of(id));
+            
             auditService.logDelete("offre", id, plan.getName(), plan, "Suppression physique de l'offre (non utilisée)");
             planRepository.delete(plan);
             return "DELETED";
@@ -531,6 +534,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
             offer.setPlan(plan);
             offer.setPriceAtPurchase(plan.getPrice());
             offer.setPlanDurationAtPurchase(plan.getDuration());
+            offer.setNbUserAtPurchase(plan.getNbuser());
             
             offer.setBenefitStartDate(now);
             LocalDate benefitEnd = calculateBenefitEndDate(now, plan.getDuration(), plan.getType());

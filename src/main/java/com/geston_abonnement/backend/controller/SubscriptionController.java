@@ -24,7 +24,7 @@ public class SubscriptionController {
 
     @GetMapping("/plans")
     @Operation(summary = "Obtenir la liste de tous les plans d'abonnement actifs")
-    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('offer:read')")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyAuthority('offer:read','subscription:create')")
     public ResponseEntity<List<SubscriptionPlanDTO>> getAllPlans() {
         return ResponseEntity.ok(subscriptionService.getAllPlans());
     }
@@ -92,7 +92,7 @@ public class SubscriptionController {
     // CRUD Général (Admin/Manager Subscriptions)
     @GetMapping
     @Operation(summary = "Liste de tous les abonnements (Admin)")
-    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('subscription:read')")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyAuthority('subscription:read','subscription:create')")
     public ResponseEntity<List<SubscriptionDTO>> getAllSubscriptions() {
         return ResponseEntity.ok(subscriptionService.getAllSubscriptions());
     }

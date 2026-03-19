@@ -25,7 +25,7 @@ public class SubscriptionPlan {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "tech_id", nullable = false)
+    @JoinColumn(name = "tech_id", nullable = true)
     private Technology technology;
 
     @Column(nullable = false, length = 100)

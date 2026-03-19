@@ -24,14 +24,14 @@ public class TechnologyNotificationThread implements Runnable {
         this.apiUrl = apiUrl;
         this.notificationData = notificationData;
         this.objectMapper = new ObjectMapper();
-        this.objectMapper.findAndRegisterModules(); // Pour supporter LocalDate, etc.
+        this.objectMapper.findAndRegisterModules(); // Support LocalDate
     }
     
     @Override
     public void run() {
         if (apiUrl == null || apiUrl.trim().isEmpty()) {
             log.warn("API URL is null or empty for technology {}. Skipping notification.", 
-                    notificationData.getTechnology() != null ? notificationData.getTechnology().getName() : "unknown");
+                    notificationData.getClient() != null ? notificationData.getClient().getTechnology() : "unknown");
             return;
         }
         
@@ -42,12 +42,14 @@ public class TechnologyNotificationThread implements Runnable {
             // Convertir le DTO en JSON
             String jsonBody = objectMapper.writeValueAsString(notificationData);
             
-            // Créer le client HTTP
+            log.debug("JSON envoyé: {}", jsonBody); // 🔥 utile pour debug
+            
+            // Client HTTP
             HttpClient client = HttpClient.newBuilder()
                     .connectTimeout(Duration.ofSeconds(10))
                     .build();
             
-            // Créer la requête POST
+            // Requête POST
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(apiUrl))
                     .header("Content-Type", "application/json")
@@ -56,10 +58,10 @@ public class TechnologyNotificationThread implements Runnable {
                     .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                     .build();
             
-            // Envoyer la requête
+            // Envoi
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             
-            // Vérifier le code de réponse
+            // Résultat
             if (response.statusCode() >= 200 && response.statusCode() < 300) {
                 log.info("Successfully sent notification to {} - Status: {}", 
                         apiUrl, response.statusCode());
@@ -71,7 +73,9 @@ public class TechnologyNotificationThread implements Runnable {
             
         } catch (Exception e) {
             log.error("Error sending notification to API: {} for client: {}", 
-                    apiUrl, notificationData.getClient() != null ? notificationData.getClient().getName() : "unknown", e);
+                    apiUrl,
+                    notificationData.getClient() != null ? notificationData.getClient().getName() : "unknown",
+                    e);
         }
     }
 }

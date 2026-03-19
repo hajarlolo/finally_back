@@ -19,13 +19,13 @@ public class ClientController {
     private final ClientService clientService;
 
     @GetMapping
-    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:read')")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyAuthority('client:read','subscription:create')")
     public ResponseEntity<List<ClientDTO>> getAllClients() {
         return ResponseEntity.ok(clientService.getAllClients());
     }
 
     @GetMapping("/active")
-    @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('client:read')")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyAuthority('client:read','subscription:create')")
     public ResponseEntity<List<ClientDTO>> getActiveClients() {
         return ResponseEntity.ok(clientService.getActiveClients());
     }

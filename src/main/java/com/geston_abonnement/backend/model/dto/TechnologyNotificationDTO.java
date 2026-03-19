@@ -16,46 +16,32 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder
 public class TechnologyNotificationDTO {
-    private SubscriptionInfo subscription;
+
     private ClientInfo client;
-    private PlanInfo plan;
-    private TechnologyInfo technology;
-    
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
+    private SubscriptionInfo subscription;
+
     @Builder
+    @Data
+    public static class ClientInfo {
+        private String name;
+        private String technology;
+        private AdminUser adminUser;
+    }
+
+    @Builder
+    @Data
+    public static class AdminUser {
+        private String username;
+        private String fullName;
+        private String email;
+        private String password;
+    }
+
+    @Builder
+    @Data
     public static class SubscriptionInfo {
         private LocalDate startDate;
         private LocalDate endDate;
-    }
-    
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Builder
-    public static class ClientInfo {
-        private String name;
-        private String email;
-    }
-    
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Builder
-    public static class PlanInfo {
-        private String name;
-        private String type;
-        private BigDecimal price;
-        private Integer duration;
-        private Integer nbUser;
-    }
-    
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    @Builder
-    public static class TechnologyInfo {
-        private String name;
+        private String status;
     }
 }

@@ -1,5 +1,6 @@
 package com.geston_abonnement.backend.model.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.geston_abonnement.backend.model.entity.SubscriptionPlan;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,6 +23,13 @@ public class SubscriptionPlanDTO {
     private Integer duration;
     private Boolean active;
     private Integer nbuser;
+    
+    @JsonProperty("nb_user_at_purchase")
+    private Integer nbUserAtPurchase;
+    
+    @JsonProperty("price_at_purchase")
+    private BigDecimal priceAtPurchase;
+    
     private String type;
     private java.time.LocalDate commercialStartDate;
     private java.time.LocalDate commercialEndDate;
@@ -40,6 +48,8 @@ public class SubscriptionPlanDTO {
                 plan.getDuration(),
                 plan.getActive(),
                 plan.getNbuser(),
+                null, // nbUserAtPurchase
+                null, // priceAtPurchase
                 plan.getType().name(),
                 plan.getCommercialStartDate(),
                 plan.getCommercialEndDate(),
@@ -54,6 +64,11 @@ public class SubscriptionPlanDTO {
         SubscriptionPlanDTO dto = from(offer.getPlan());
         dto.setBenefitStartDate(offer.getBenefitStartDate());
         dto.setBenefitEndDate(offer.getBenefitEndDate());
+        dto.setNbUserAtPurchase(offer.getNbUserAtPurchase());
+        dto.setPriceAtPurchase(offer.getPriceAtPurchase());
+        if (offer.getNbUserAtPurchase() != null) {
+            dto.setNbuser(offer.getNbUserAtPurchase());
+        }
         return dto;
     }
 }
